@@ -32,7 +32,19 @@ jobs:
       - name: Verify zip contents
         run: unzip -l dist/sorb-figma-plugin.zip
 
+      # A release made by hand carries the build with the demo store. Never
+      # replace its files with this one, which has no demo key.
+      - name: Look for an existing release
+        id: existing
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "${GITHUB_REF_NAME}" >/dev/null 2>&1; then
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publish release
+        if: steps.existing.outputs.found != 'true'
         uses: softprops/action-gh-release@v2
         with:
           files: dist/*.zip

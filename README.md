@@ -30,8 +30,8 @@ plugins.)
 3. Select the `manifest.json` in that folder.
 4. Run it from **Plugins → Development → Sorb**. The panel opens at
    **475 × 560** (`figma.showUI(__html__, { width: 475, height: 560 })` in
-   `code.js`) on the front door: **Sign in to connect**, **See it without
-   installing** (opens <https://try.sorbcloud.com>), and **Advanced setup**.
+   `code.js`) on the front door: the demo store first, **Connect your own
+   app** second, and **Advanced setup**.
 
 **Updating:** download the new zip and replace the folder's contents at the
 same path — Figma picks the new files up the next time you run the plugin. If
@@ -59,13 +59,38 @@ browser window, so it asks the main thread to (`figma.openExternal`), and it
 can't receive an OAuth redirect, so the browser hands the result back through
 a pairing-poll instead.
 
+## Demo
+
+**Try it on a demo store** gives each visitor their own preview on the hosted
+bridge: eight tokens you can edit while `demo.sorbcloud.com` changes in your
+browser. The demo never sends your name or your file's variables, and leaving it
+deletes the preview.
+
+The demo needs the demo project's publishable key. It is `''` in the repo; no key
+value is committed. The key is read from the environment variable `SORB_DEMO_PK`
+and must match `^sorb_pk_[A-Za-z0-9_-]+$` (publishable keys only, checked by
+`scripts/demo-key.mjs`).
+
+- **Community submission:** `SORB_DEMO_PK=… npm run package:community` writes
+  `dist/sorb-figma-community.zip` and fails if the key is missing. Publish from
+  the folder you unzip it into.
+- **Dev build:** `npm run package` works without the key; the first card then
+  opens the tour at <https://try.sorbcloud.com>.
+
+Developer only: Option/Alt-click **Advanced setup** to switch sign-in between
+production and staging.
+
 ## Connect
+
+Signing in shows a short match code; approve in the browser only if the page shows
+the same code (sorb-cloud `docs/pairing-approval.md`). A sign-in expires after five
+minutes, and every attempt uses a new pairing code.
 
 Load the plugin (**Plugins → Development → Import plugin from manifest…**,
 pick this folder's `manifest.json`, then run **Plugins → Development →
-Sorb**) and the front door promotes one path:
+Sorb**):
 
-1. Click **Sign in to connect**. The plugin generates a single-use pairing
+1. Click **Connect your own app**, then **Sign in with your browser**. The plugin generates a single-use pairing
    code, opens `app.sorbcloud.com/plugin-connect?code=…` in your system
    browser, and polls `GET /api/plugin-connect/poll?code=…` (~2s) while you
    sign in there.

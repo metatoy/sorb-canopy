@@ -270,6 +270,8 @@ async function sendTokens(source) {
 }
 
 // ─── auto-sync (poll while open; documentchange as accelerator) ───────────────
+// Timers stop when the plugin closes.
+figma.on('close', () => { stopAutoPoll(); });
 // Figma plugins only run while open, so this watches Variables for as long as
 // the panel is up. Posts only when the collected set actually changes.
 let _polling = false;
@@ -828,7 +830,7 @@ figma.ui.onmessage = (msg) => {
     const trusted = url.indexOf('https://app.sorbcloud.com/') === 0 ||
                     url.indexOf('https://staging.app.sorbcloud.com/') === 0;
     if (trusted) {
-      try { figma.openExternal(url); } catch (e) { figma.notify('Could not open the browser: ' + String(e)); }
+      try { figma.openExternal(url); } catch (e) { console.warn('sorb: openExternal', e); figma.notify('Couldn’t open your browser. Try again.'); }
     } else {
       figma.notify('Blocked an untrusted sign-in link.');
     }

@@ -11,7 +11,7 @@
   "editorType": ["figma"],
   "networkAccess": {
     "allowedDomains": ["*"],
-    "reasoning": "Sorb bridge can be hosted at any origin — local dev (localhost) or a self-hosted/cloud deployment. Users configure the URL in plugin Settings.",
+    "reasoning": "Sorb sends token previews to a bridge and opens your app. You can host your own bridge and your own apps at any address (localhost or your own domain), so the addresses cannot be listed in advance. Without your own, Sorb uses its hosted services at sorbcloud.com.",
     "devAllowedDomains": [
       "http://localhost:3000",
       "http://localhost:5173",
